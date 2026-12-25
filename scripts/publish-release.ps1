@@ -26,7 +26,7 @@ if ([string]::IsNullOrWhiteSpace($InstallerPath)) {
 }
 
 if (-not $Installer -or -not (Test-Path $Installer)) {
-  throw 'Installer not found. Copy GhostFrame-Setup-1.3.0.exe into the repository root or pass -InstallerPath "C:\path\to\GhostFrame-Setup-1.3.0.exe".'
+  throw 'Installer not found. Pass -InstallerPath with the path to GhostFrame-Setup-1.3.0.exe.'
 }
 if (-not (Test-Path $Notes)) { throw "Release notes not found: $Notes" }
 
@@ -37,9 +37,17 @@ if ($ActualSha256 -ne $ExpectedSha256) {
 
 gh release view $Tag --repo $Repository *> $null
 if ($LASTEXITCODE -eq 0) {
-  throw "Release $Tag already exists. Review it before creating or uploading assets."
+  $ExistingAsset = gh release view $Tag --repo $Repository --json assets --jq '.assets[] | select(.name == "GhostFrame-Setup-1.3.0.exe") | .name'
+  if ($ExistingAsset) {
+    throw 'The installer is already attached to this release. No file was replaced.'
+  }
+  gh release upload $Tag $Installer --repo $Repository
+  if ($LASTEXITCODE -ne 0) { throw 'Could not upload installer to the existing release.' }
+} else {
+  gh release create $Tag $Installer --repo $Repository --title 'GhostFrame 1.3.0' --notes-file $Notes
+  if ($LASTEXITCODE -ne 0) { throw 'Could not create the release and upload the installer.' }
 }
 
-gh release create $Tag $Installer --repo $Repository --title 'GhostFrame 1.3.0' --notes-file $Notes
-if ($LASTEXITCODE -ne 0) { throw 'Release creation failed.' }
-Write-Host "Release published: https://github.com/$Repository/releases/tag/$Tag" -ForegroundColor Green
+gh release view $Tag --repo $Repository --json assets --jq '.assets[].name'
+if ($LASTEXITCODE -ne 0) { throw 'Could not verify release assets.' }
+Write-Host "GhostFrame 1.3.0 installer upload completed: https://github.com/$Repository/releases/tag/$Tag" -ForegroundColor Green
