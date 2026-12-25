@@ -1,8 +1,12 @@
+param(
+  [string]$InstallerPath = ''
+)
+
 $ErrorActionPreference = 'Stop'
 $Repository = 'Carlos21062009/ghostframe'
 $Tag = 'v1.3.0'
-$Installer = Join-Path $PSScriptRoot '..\GhostFrame-Setup-1.3.0.exe'
-$Notes = Join-Path $PSScriptRoot '..\RELEASE_NOTES_v1.3.0.md'
+$ProjectRoot = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path
+$Notes = Join-Path $ProjectRoot 'RELEASE_NOTES_v1.3.0.md'
 $ExpectedSha256 = 'd24e4006b03b3b6906421cc9354559d60cbae959b59f5e5d4f646b1c374b3689'
 
 if (-not (Get-Command gh -ErrorAction SilentlyContinue)) {
@@ -10,8 +14,19 @@ if (-not (Get-Command gh -ErrorAction SilentlyContinue)) {
 }
 gh auth status
 if ($LASTEXITCODE -ne 0) { throw 'Run gh auth login first.' }
-if (-not (Test-Path $Installer)) {
-  throw "Copy GhostFrame-Setup-1.3.0.exe into the repository root. Expected: $Installer"
+
+if ([string]::IsNullOrWhiteSpace($InstallerPath)) {
+  $Candidates = @(
+    (Join-Path $ProjectRoot 'GhostFrame-Setup-1.3.0.exe'),
+    (Join-Path (Join-Path $HOME 'Downloads') 'GhostFrame-Setup-1.3.0.exe')
+  )
+  $Installer = $Candidates | Where-Object { Test-Path $_ } | Select-Object -First 1
+} else {
+  $Installer = (Resolve-Path $InstallerPath).Path
+}
+
+if (-not $Installer -or -not (Test-Path $Installer)) {
+  throw 'Installer not found. Copy GhostFrame-Setup-1.3.0.exe into the repository root or pass -InstallerPath "C:\path\to\GhostFrame-Setup-1.3.0.exe".'
 }
 if (-not (Test-Path $Notes)) { throw "Release notes not found: $Notes" }
 
