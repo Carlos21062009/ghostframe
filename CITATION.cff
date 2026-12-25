@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use or reference GhostFrame, please cite this project."
+title: "GhostFrame"
+authors:
+  - name: "Carlos21062009"
+version: "1.3.0"
+date-released: "2026-12-25"
+repository-code: "https://github.com/Carlos21062009/ghostframe"
+license: "MIT"
