@@ -28,7 +28,7 @@ Features and compatibility can change between versions. See [Features and scope]
 
 This repository is the public project hub. **The application source code is not yet included in this repository.** The repository currently contains documentation, contribution guidelines, and release preparation scripts. The Windows installer is distributed separately through GitHub Releases when a release asset has been published.
 
-Until the source tree, dependency manifests, build steps, and tests are added, this repository cannot be used to independently build or audit the application. We will update this section when those materials are published.
+Until the source tree, dependency manifests, build steps, and tests are added, this repository cannot be used to independently build or audit the application. The MIT license currently applies to the files in this repository; it does not turn the separately distributed installer into source code or establish an open-source source release. We will update this section when the actual application source is published.
 
 ## Download GhostFrame for Windows
 
