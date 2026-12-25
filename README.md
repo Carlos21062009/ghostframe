@@ -24,6 +24,12 @@ The project's direction includes:
 
 Features and compatibility can change between versions. See [Features and scope](docs/FEATURES.md) and the [Roadmap](docs/ROADMAP.md).
 
+## GhostFrame em português (Brasil)
+
+O GhostFrame é um projeto de agente de IA para Windows pensado para executar tarefas no computador a partir de um objetivo. Em vez de responder apenas com instruções, a proposta é permitir que agentes trabalhem em fluxos com várias etapas, acompanhem o progresso e peçam intervenção humana quando necessário. A distribuição do aplicativo é sustentada por anúncios.
+
+**Transparência:** o código-fonte do aplicativo ainda não foi publicado neste repositório. Por enquanto, este espaço reúne documentação e preparação das versões. Consulte a seção de status abaixo antes de considerar o projeto compilável ou auditável.
+
 ## Project status
 
 This repository is the public project hub. **The application source code is not yet included in this repository.** The repository currently contains documentation, contribution guidelines, and release preparation scripts. The Windows installer is distributed separately through GitHub Releases when a release asset has been published.
