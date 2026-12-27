@@ -1,87 +1,136 @@
-# GhostFrame — Open-Source AI Desktop Agent for Windows
+# GhostFrame
 
-**Give your computer a goal. Let AI agents work through the steps.**
+> **Give your computer a goal. Let AI agents work through the steps.**
 
-GhostFrame is a Windows desktop application project focused on AI agents that can work with computer-based tasks. Instead of only returning instructions, GhostFrame is designed around goal-oriented workflows: describe an outcome, let an agent work through the steps, and keep a person in control of important decisions.
+GhostFrame is an AI-powered desktop agent for Windows. It turns an outcome you describe into a persistent mission, gives desktop-capable agents tools to work through multi-step tasks, and keeps progress, memory, and human approvals visible in one application.
 
-[![Latest Release](https://img.shields.io/github/v/release/Carlos21062009/ghostframe?display_name=tag&sort=semver)](https://github.com/Carlos21062009/ghostframe/releases)
+[![Latest Release](https://img.shields.io/github/v/release/Carlos21062009/ghostframe?display_name=tag)](https://github.com/Carlos21062009/ghostframe/releases)
 [![Downloads](https://img.shields.io/github/downloads/Carlos21062009/ghostframe/total)](https://github.com/Carlos21062009/ghostframe/releases)
-[![Issues](https://img.shields.io/github/issues/Carlos21062009/ghostframe)](https://github.com/Carlos21062009/ghostframe/issues)
-[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
-[![Platform: Windows](https://img.shields.io/badge/platform-Windows-blue.svg)](#system-requirements)
+[![License](https://img.shields.io/github/license/Carlos21062009/ghostframe)](LICENSE)
+[![Platform](https://img.shields.io/badge/platform-Windows%20x64-blue)](#system-requirements)
+[![Built with Electron](https://img.shields.io/badge/Electron-33-47848f?logo=electron&logoColor=white)](https://www.electronjs.org/)
 
-## What is GhostFrame?
+**Downloads:** [Windows installer](https://github.com/Carlos21062009/ghostframe/releases/latest) · [Source code](https://github.com/Carlos21062009/ghostframe/releases/latest) · [Website](https://sparkresearch.cc.cd)
 
-GhostFrame is an **AI desktop agent for Windows**. It is being built to help users delegate multi-step computer workflows to AI agents and track their progress toward a stated goal.
+---
 
-The project's direction includes:
+## What makes GhostFrame different?
 
-- **Goal-oriented automation** — describe the result you want instead of issuing only one command at a time.
-- **Computer-use workflows** — agents work through tasks involving desktop applications.
-- **Long-running tasks** — an agent can continue through multiple steps, or stop when blocked or when it needs user input.
-- **Human oversight** — users remain responsible for reviewing sensitive, irreversible, or consequential actions.
-- **Ad-supported distribution** — advertising helps support the software.
+Most AI chat apps return an answer. GhostFrame is designed around **computer work**: describe a goal, let an agent plan and act through multiple steps, and review the result. It is a desktop application—not an MCP server or a browser plugin.
 
-Features and compatibility can change between versions. See [Features and scope](docs/FEATURES.md) and the [Roadmap](docs/ROADMAP.md).
+### Core capabilities
 
-## GhostFrame em português (Brasil)
+- **Goal-based missions** — missions keep a goal, a cycle, verifiable subtasks, progress notes, and status. Repeating the same mission can resume its existing goal.
+- **Desktop interaction** — Windows-oriented mouse and keyboard automation, an isolated agent browser, and tools for files, shell commands, and Python tasks.
+- **Multi-agent workspace** — configure multiple teammates with different roles and model/provider settings.
+- **Virtual worker swarm** — each run can deploy eight helper cursor roles for recon, scanning, synchronization, guarding, relay, mapping, ping, and logging. These are visual/tool-support workers, not eight separately billed LLM agents.
+- **Live mind map** — inspect goals, plans, thoughts, actions, results, decisions, memory, and verification in a separate graph window.
+- **Persistent memory** — local memory and app state are stored on the computer, with sanitization and recovery handling for corrupted data.
+- **Provider routing and failover** — a catalog of 43 provider entries, OpenAI-compatible and other supported API protocols, health-aware routing, retries, and backoff.
+- **Triggers and recurring work** — time-based, file, window, idle, and agent-chain events can start missions.
+- **Human oversight** — approval prompts for sensitive actions, per-agent stop controls, and a global kill switch (`Ctrl` + `Alt` + `G`).
 
-O GhostFrame é um projeto de agente de IA para Windows pensado para executar tarefas no computador a partir de um objetivo. Em vez de responder apenas com instruções, a proposta é permitir que agentes trabalhem em fluxos com várias etapas, acompanhem o progresso e peçam intervenção humana quando necessário. A distribuição do aplicativo é sustentada por anúncios.
+Features depend on the configured model/provider, credentials, operating system, and permissions. A feature marked as implemented is not necessarily verified against every real external service. See the [feature status](docs/audit/FEATURE_STATUS.md) and [test report](docs/audit/BUILD_AND_TEST_STATUS.md).
 
-**Transparência:** o código-fonte do aplicativo ainda não foi publicado neste repositório. Por enquanto, este espaço reúne documentação e preparação das versões. Consulte a seção de status abaixo antes de considerar o projeto compilável ou auditável.
+## Download
 
-## Project status
+Open [GitHub Releases](https://github.com/Carlos21062009/ghostframe/releases) and choose the latest stable release. For version **1.4.0**, download `GhostFrame-Setup-1.4.0.exe` for Windows x64. The matching source archive is published alongside the installer.
 
-This repository is the public project hub. **The application source code is not yet included in this repository.** The repository currently contains documentation, contribution guidelines, and release preparation scripts. The Windows installer is distributed separately through GitHub Releases when a release asset has been published.
-
-Until the source tree, dependency manifests, build steps, and tests are added, this repository cannot be used to independently build or audit the application. The MIT license currently applies to the files in this repository; it does not turn the separately distributed installer into source code or establish an open-source source release. We will update this section when the actual application source is published.
-
-## Download GhostFrame for Windows
-
-Visit the [GitHub Releases page](https://github.com/Carlos21062009/ghostframe/releases).
-
-When a release is available:
-1. Open the release marked as the latest stable version.
-2. Download the Windows installer attached to that release.
-3. Verify the checksum published in the release notes.
-4. Run the installer and follow the on-screen steps.
-
-Do not download installers from unofficial mirrors. If no release is listed yet, the installer has not been published to GitHub Releases.
+**Installer security note:** the Windows installer is not Authenticode-signed. Windows SmartScreen may display a warning. Download only from this repository's Releases page and verify the SHA-256 checksum shown in the release notes before running it.
 
 ## System requirements
 
-The verified Windows compatibility matrix and minimum hardware requirements have not yet been published. Please check the release notes for version-specific information rather than assuming compatibility.
+- Windows x64 for the published NSIS installer.
+- A desktop session for mouse, keyboard, overlay, and browser automation.
+- Node.js 20.x and npm for development from source.
+- An API key or compatible endpoint for the AI provider you configure. GhostFrame does not include paid model access; provider usage may incur charges.
 
-## Safety and privacy
+The v1.4.0 build and UI checks were recorded on Windows 10 (build 17763) with Node.js 20.18.0. The minimum supported Windows version and macOS/Linux compatibility are not formally established. Although build targets exist for other desktop platforms, they are not part of the verified v1.4.0 installer release.
 
-AI agents can make mistakes. Review important results and keep human approval for sensitive or irreversible operations. Never paste passwords, API keys, payment data, recovery codes, or other secrets into prompts, issues, screenshots, or logs.
+## Build from source
 
-Do not use GhostFrame to bypass access controls, violate service terms, spam people, or perform actions you are not authorized to perform.
+```bash
+git clone https://github.com/Carlos21062009/ghostframe.git
+cd ghostframe
+npm ci
+npm run dev
+```
 
-Read the [Security Policy](SECURITY.md) before reporting a vulnerability.
+Useful validation and packaging commands:
 
-## Documentation
+```bash
+npm run typecheck   # TypeScript check for the renderer
+npm run build       # Build the Vite renderer and Electron main process
+npm test            # Run the automated test suites
+npm run dist        # Create the Windows x64 NSIS installer
+```
 
-- [Installation guide](docs/INSTALLATION.md)
-- [Features and current scope](docs/FEATURES.md)
-- [Frequently asked questions](docs/FAQ.md)
-- [Roadmap](docs/ROADMAP.md)
-- [Release verification](docs/RELEASE-VERIFICATION.md)
-- [Contributing](CONTRIBUTING.md)
-- [Security policy](SECURITY.md)
-- [Support](SUPPORT.md)
+Optional environment settings are documented in `.env.example`. Never commit a real `.env` file, provider key, token, or credential. Configure personal provider credentials in the application wherever possible.
 
-## Community
+## Architecture at a glance
 
-- [Report a bug](https://github.com/Carlos21062009/ghostframe/issues/new?template=bug_report.yml)
-- [Request a feature](https://github.com/Carlos21062009/ghostframe/issues/new?template=feature_request.yml)
-- [GitHub Discussions](https://github.com/Carlos21062009/ghostframe/discussions)
+| Area | Location | Responsibility |
+|---|---|---|
+| Electron main process | `electron/main.ts` | Window lifecycle, IPC, kill switch, mission chaining |
+| Agent runtime | `electron/agent.ts` | Mission loop, planning, tool execution, progress |
+| Testable agent core | `electron/agentCore.ts` | Decision logic and policies without Electron dependencies |
+| Worker swarm | `electron/swarm.ts` | Eight virtual helper-worker roles |
+| Tool registry | `electron/tools.ts` | File, shell, Python, browser, mouse, and memory tools |
+| AI providers | `electron/providers.ts` | Provider catalog, API protocols, failover |
+| Memory and storage | `electron/memory.ts`, `electron/store.ts` | Local persistence and protected settings |
+| Desktop UI | `src/` | React interface, views, overlays, and mind map |
+| Tests | `scripts/` | Agent-core and provider-engine automated suites |
+| Engineering docs | `docs/audit/` | Architecture, feature status, test evidence, security findings |
 
-When reporting a problem, include the GhostFrame version, Windows version, and clear reproduction steps. Redact all credentials and personal information.
+## Test status
 
-## Search terms
+The repository's audit records **117 automated tests passing** in the v1.4.0 validation environment: 76 agent-core tests and 41 provider-engine tests. It also records a successful renderer/Electron build, a successful renderer typecheck, and 23/23 UI captures. These are recorded project results, not a guarantee that every provider or every machine configuration has been tested.
 
-AI desktop agent, AI computer use, computer-use agent, Windows AI agent, desktop automation, autonomous AI agent, AI task automation, agentic AI, desktop AI assistant, Windows automation, Electron desktop app.
+Real-provider live checks were not run because they require external credentials and network access. The detailed record, including unverified items and known limitations, is in [`docs/audit/BUILD_AND_TEST_STATUS.md`](docs/audit/BUILD_AND_TEST_STATUS.md).
+
+## Safety, privacy, and operating costs
+
+GhostFrame can interact with the desktop and run commands. Use it only on a computer and in accounts where you have permission to act. Review proposed sensitive or irreversible actions, keep the application updated, and do not use autonomous automation as a substitute for your own review.
+
+- Agent loops can continue until stopped and may consume API credits while the app is open. Monitor provider usage; use **Stop** or `Ctrl` + `Alt` + `G` when you want execution to end.
+- Prompt-injection defenses, sandbox checks, and destructive-command guards reduce risk but do not eliminate it. Treat browser and web content as untrusted.
+- On Windows, secrets stored by the app use Electron `safeStorage` backed by Windows DPAPI. This does not make the machine or an active session immune to compromise.
+- Never paste passwords, recovery codes, payment data, or private keys into prompts, issues, screenshots, or logs.
+
+Read [`SECURITY.md`](SECURITY.md) and the [security findings](docs/audit/SECURITY_FINDINGS.md) before using the application with sensitive workflows.
+
+## Contributing
+
+Bug reports, security reports, documentation improvements, and code contributions are welcome. Start with [`CONTRIBUTING.md`](CONTRIBUTING.md), review the [technical debt register](docs/audit/TECHNICAL_DEBT.md), and open an issue with clear reproduction steps. For security concerns, follow the private reporting instructions in [`SECURITY.md`](SECURITY.md) rather than opening a public issue.
+
+## Project documentation
+
+- [Feature status and verification levels](docs/audit/FEATURE_STATUS.md)
+- [Current architecture](docs/audit/ARCHITECTURE_CURRENT.md)
+- [Build and test status](docs/audit/BUILD_AND_TEST_STATUS.md)
+- [Security findings](docs/audit/SECURITY_FINDINGS.md)
+- [Technical debt](docs/audit/TECHNICAL_DEBT.md)
+- [Changelog](CHANGELOG.md)
+- [Engineering decisions](GHOSTFRAME_DECISIONS.md)
+- [Risk register](GHOSTFRAME_RISK_REGISTER.md)
+
+## License
+
+GhostFrame is distributed under the MIT License. See [`LICENSE`](LICENSE) for the exact terms.
+
+---
+
+## GhostFrame em português (Brasil)
+
+O **GhostFrame** é um agente de IA para desktop, com foco em executar tarefas no computador a partir de objetivos. Em vez de apenas responder em um chat, ele organiza missões persistentes, acompanha subtarefas, usa ferramentas de computador e mantém o usuário no controle de ações importantes.
+
+**Principais recursos:** missões orientadas a objetivos; automação de mouse e teclado no Windows; vários agentes com papéis diferentes; oito cursores auxiliares por execução; mapa mental ao vivo; memória local; catálogo de 43 provedores de IA; failover; gatilhos por horário, arquivo, janela, ociosidade e outro agente; aprovações humanas e kill switch global.
+
+**Baixar:** acesse [Releases](https://github.com/Carlos21062009/ghostframe/releases) e baixe `GhostFrame-Setup-1.4.0.exe`. O arquivo de código-fonte correspondente também fica disponível na release. O instalador não possui assinatura Authenticode; confira o SHA-256 publicado nas notas antes de executar.
+
+**Desenvolvimento:** use Node.js 20.x, execute `npm ci` e `npm run dev`. Para validar, rode `npm run typecheck`, `npm run build` e `npm test`. Consulte os documentos de auditoria para distinguir recursos verificados daqueles que ainda precisam de validação em ambiente real.
+
+**Atenção:** agentes podem executar comandos e controlar o computador. A automação contínua pode consumir créditos da API até que você pressione **PARAR** ou `Ctrl` + `Alt` + `G`. Revise ações sensíveis, nunca compartilhe credenciais em prompts e leia [`SECURITY.md`](SECURITY.md).
 
 ---
 
