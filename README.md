@@ -69,6 +69,21 @@ npm run dist        # Create the Windows x64 NSIS installer
 
 Optional environment settings are documented in `.env.example`. Never commit a real `.env` file, provider key, token, or credential. Configure personal provider credentials in the application wherever possible.
 
+## Languages and technology stack
+
+GhostFrame's application stack is built around:
+
+- **TypeScript** — Electron main process, agent runtime, desktop APIs, and application logic.
+- **TSX / React** — desktop interface and interactive views.
+- **JavaScript** — Node.js tooling and runtime ecosystem where applicable.
+- **CSS** — interface styling.
+- **PowerShell** — Windows-specific scripts and system integration.
+- **JSON** — application, build, and tool configuration.
+
+**Core technologies:** Electron 33, React, Vite, Node.js 20, npm, and TypeScript.
+
+> GitHub's language bar is calculated automatically from source files committed to the repository. Listing a language here documents the project's technology stack, but does not change the language statistics. The current `main` branch does not yet include the full application source tree, so GitHub may continue to identify PowerShell as the primary language until the actual application source files are committed.
+
 ## Architecture at a glance
 
 | Area | Location | Responsibility |
