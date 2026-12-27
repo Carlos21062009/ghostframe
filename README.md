@@ -34,7 +34,7 @@ Features depend on the configured model/provider, credentials, operating system,
 
 ## Download
 
-Open [GitHub Releases](https://github.com/Carlos21062009/ghostframe/releases) and choose the latest stable release. For version **1.4.0**, download `GhostFrame-Setup-1.4.0.exe` for Windows x64. The matching source archive is published alongside the installer.
+The [v1.4.0 GitHub Release](https://github.com/Carlos21062009/ghostframe/releases/tag/v1.4.0) has been created, but its Windows installer and complete source ZIP are **not attached yet**. Do not treat the page as a downloadable build until both files appear in its Assets section. The current `main` branch contains documentation and repository governance files; it does not yet contain the full application source tree. The prepared source archive and installer are available as separate release-package files and will be listed here once attached.
 
 **Installer security note:** the Windows installer is not Authenticode-signed. Windows SmartScreen may display a warning. Download only from this repository's Releases page and verify the SHA-256 checksum shown in the release notes before running it.
 
@@ -126,7 +126,7 @@ O **GhostFrame** é um agente de IA para desktop, com foco em executar tarefas n
 
 **Principais recursos:** missões orientadas a objetivos; automação de mouse e teclado no Windows; vários agentes com papéis diferentes; oito cursores auxiliares por execução; mapa mental ao vivo; memória local; catálogo de 43 provedores de IA; failover; gatilhos por horário, arquivo, janela, ociosidade e outro agente; aprovações humanas e kill switch global.
 
-**Baixar:** acesse [Releases](https://github.com/Carlos21062009/ghostframe/releases) e baixe `GhostFrame-Setup-1.4.0.exe`. O arquivo de código-fonte correspondente também fica disponível na release. O instalador não possui assinatura Authenticode; confira o SHA-256 publicado nas notas antes de executar.
+**Download:** a [release v1.4.0](https://github.com/Carlos21062009/ghostframe/releases/tag/v1.4.0) já foi criada, mas o instalador e o ZIP completo do código-fonte ainda não estão anexados. Não considere a página um download funcional até que os dois arquivos apareçam na seção Assets. A branch `main` ainda contém apenas documentação e arquivos de governança. O instalador não possui assinatura Authenticode; confira o SHA-256 nas notas antes de executar.
 
 **Desenvolvimento:** use Node.js 20.x, execute `npm ci` e `npm run dev`. Para validar, rode `npm run typecheck`, `npm run build` e `npm test`. Consulte os documentos de auditoria para distinguir recursos verificados daqueles que ainda precisam de validação em ambiente real.
 
