@@ -10,7 +10,7 @@ GhostFrame is an AI-powered desktop agent for Windows. It turns an outcome you d
 [![Platform](https://img.shields.io/badge/platform-Windows%20x64-blue)](#system-requirements)
 [![Built with Electron](https://img.shields.io/badge/Electron-33-47848f?logo=electron&logoColor=white)](https://www.electronjs.org/)
 
-**Downloads:** [Windows installer](https://github.com/Carlos21062009/ghostframe/releases/latest) · [Source code](https://github.com/Carlos21062009/ghostframe/releases/latest) · [Website](https://sparkresearch.cc.cd)
+**Downloads:** [Windows installer](https://github.com/Carlos21062009/ghostframe/releases/latest) · [Source code](https://github.com/Carlos21062009/ghostframe/releases/latest)
 
 ---
 
