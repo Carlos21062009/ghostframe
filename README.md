@@ -12,6 +12,8 @@ GhostFrame is an AI-powered desktop agent for Windows. It turns an outcome you d
 
 **Downloads:** [Windows installer](https://github.com/Carlos21062009/ghostframe/releases/latest) · [Source code](https://github.com/Carlos21062009/ghostframe/releases/latest)
 
+[![Support GhostFrame on Ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/sparkresearch)
+
 ---
 
 ## What makes GhostFrame different?
